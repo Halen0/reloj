@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+:root {
+    --i: 0;
+    --segundo-color: #06d411;
+    --minuto-color: #06d411;
+    --hora-color: #06d411;
+
+    --marca-segundo-color: #402bf8;
+    --marca-hora-color: #0051ff;
+
+    --fondo-reloj-color: #000000;
+    --borde-reloj-color: #858888;
+    --numero-reloj-color: #ffffff;
+
+    --fondo-color: #00ffff;
+}
+
+.container {
+    background-color: var(--fondo-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.reloj {
+    background-color: var(--fondo-reloj-color);
+    color: var(--numero-reloj-color);
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border: 5px solid var(--borde-reloj-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.numero {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 10px;
+    transform: rotate(calc(30deg * var(--i)));
+}
+
+.numero span {
+    display: block;
+    transform: rotate(calc(-30deg * var(--i)));
+}
+
+.marcas {
+    position: absolute;
+    width: 80%;
+    height: 80%;
+    margin: 25px;
+}
+
+.marca {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    transform: rotate(calc(6deg * var(--i)));
+}
+
+.marca::before {
+    content: "";
+    width: 2px;
+    height: 10px;
+    background: var(--marca-segundo-color);
+    margin-top: 5px;
+}
+
+.marca:nth-child(5n)::before {
+    height: 18px;
+    width: 3px;
+    background: var(--marca-hora-color);
+}
+
+.centro {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: end;
+}
+
+.segundo,
+.minuto,
+.hora {
+    position: relative;
+    top: -4px;
+    padding: 2px;
+    transform-origin: center bottom;
+}
+
+.segundo::after,
+.minuto::after,
+.hora::after {
+    content: "";
+    position: absolute;
+    top: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 0;
+    height: 0;
+
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+}
+
+.segundo {
+    background-color: var(--segundo-color);
+    left: -4px;
+    height: 100px;
+    z-index: 1;
+}
+
+.segundo::after {
+    border-bottom: 8px solid var(--segundo-color);
+}
+
+.minuto {
+    background-color: var(--minuto-color);
+    left: 0;
+    height: 80px;
+    z-index: 2;
+}
+
+.minuto::after {
+    border-bottom: 8px solid var(--minuto-color);
+}
+
+.hora {
+    background-color: var(--hora-color);
+    left: 4px;
+    height: 60px;
+    z-index: 3;
+}
+
+.hora::after {
+    border-bottom: 8px solid var(--hora-color);
+}
